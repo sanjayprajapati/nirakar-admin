@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../auth/AuthContext';
 
 export default function LoginPage() {
@@ -48,7 +48,7 @@ export default function LoginPage() {
             {(import.meta.env.VITE_APP_ENV || 'staging').toUpperCase()}
           </span>
           <h1>Admin Panel Login</h1>
-          <p>निराकार सतगुरु — Kids Event Management System</p>
+          <p>निराकार सतगुरु — Centralized Administration</p>
         </div>
 
         {error && <div className="alert alert-error">{error}</div>}
@@ -97,7 +97,7 @@ export default function LoginPage() {
         </form>
 
         <div className="auth-footer">
-          नया एडमिन अकाउंट बनाना है? <Link to="/register">Register करें</Link>
+          केवल अधिकृत एडमिन के लिए।
         </div>
       </div>
     </div>

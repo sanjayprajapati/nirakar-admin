@@ -3,7 +3,21 @@ import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../auth/AuthContext';
 
 const NAV_ITEMS = [
-  { to: '/dashboard', label: 'Dashboard', icon: '📊' },
+  { to: '/dashboard', label: 'Overview', icon: '▦' },
+  { to: '/banners', label: 'Banners · Website & App', icon: '▧' },
+  { to: '/literature', label: 'Sahitya · Categories & Content', icon: '▤' },
+  { to: '/bhajans', label: 'Bhajan Mala · Legacy', icon: '♫' },
+  { to: '/online-satsang', label: 'Online Satsang', icon: '▣' },
+  { to: '/offline-satsang', label: 'Offline Satsang', icon: '▣' },
+  { to: '/meditation', label: 'Meditation Sessions', icon: '▣' },
+  { to: '/programs', label: 'Programs & Events', icon: '▣' },
+  { to: '/gallery', label: 'Gallery Management', icon: '▧' },
+  { to: '/about-us', label: 'About Us', icon: '▤' },
+  { to: '/users', label: 'Users & Roles', icon: '♙' },
+  { to: '/reflections', label: 'Reflections Moderation', icon: '▤' },
+  { to: '/notifications', label: 'Notifications', icon: '♢' },
+  { to: '/youtube', label: 'YouTube Management', icon: '▶' },
+  { to: '/kids-dashboard', label: 'Kids Events Overview', icon: '📊' },
   { to: '/events', label: 'Events & Games', icon: '🎯' },
   { to: '/registrations', label: 'Registrations', icon: '👧' },
   { to: '/payments', label: 'Payments & Ledger', icon: '💳' },
@@ -29,7 +43,7 @@ export default function AdminLayout() {
       <aside className={`sidebar ${sidebarOpen ? 'open' : ''}`}>
         <div className="sidebar-brand">
           <div className="brand-title">Nirakar Satguru</div>
-          <div className="brand-sub">Kids Event Admin</div>
+          <div className="brand-sub">Centralized Administration</div>
         </div>
 
         <nav className="sidebar-nav">
@@ -76,7 +90,7 @@ export default function AdminLayout() {
           <div className="topbar-right">
             <div className="user-chip">
               <strong>{user?.name || user?.email || 'Admin'}</strong>
-              {user?.role && <span className="role-tag">{user.role}</span>}
+              {user?.role && <span className="role-tag">{[].concat(user.role).join(", ")}</span>}
             </div>
             <button type="button" className="btn btn-outline btn-sm" onClick={handleLogout}>
               Logout

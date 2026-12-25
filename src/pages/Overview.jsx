@@ -1,0 +1,3 @@
+import React from 'react';
+import {Link} from 'react-router-dom';
+export default function Overview(){return <><div className="page-header"><div><h1>Centralized administration</h1><p>जय निराकार · Website and mobile app</p></div></div><div className="central-grid">{[['Banners','Manage shared carousel media, links and visibility','/banners'],['Kids Events','Existing events, registrations, payments and reports','/kids-dashboard']].map(([title,desc,to])=><Link className="card central-tile" key={to} to={to}><h2>{title}</h2><p>{desc}</p><strong>Open module →</strong></Link>)}</div><div className="card"><h2>Next modules</h2><p>Sahitya, Satsang, Gallery, Users and organization settings are not yet migrated.</p></div></>}

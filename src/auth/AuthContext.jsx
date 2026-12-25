@@ -8,9 +8,7 @@ export const AuthProvider = ({ children }) => {
   const [loading, setLoading] = useState(true);
 
   const isAllowedAdmin = (u) => {
-    if (!u) return false;
-    if (!u.role) return true; // If backend relies on cookie/middleware without returning role field
-    return ['admin', 'superadmin', 'staff'].includes(String(u.role).toLowerCase());
+    return !!u && Array.isArray(u.role) && u.role.includes('ADMIN') && u.verified === true && u.userStatus === 'ACTIVE';
   };
 
   const loadUser = async () => {
@@ -44,19 +42,19 @@ export const AuthProvider = ({ children }) => {
     const res = await authApi.login(credentials);
     const payload = res.data?.data || res.data;
     const token = payload?.token || payload?.accessToken || res.data?.token;
-    const userData = payload?.user || payload;
-
-    if (!isAllowedAdmin(userData)) {
-      throw {
-        friendlyMessage: 'इस खाते को एडमिन पैनल एक्सेस करने की अनुमति नहीं है (ADMIN role आवश्यक है)।',
-      };
+    if (!token) throw {friendlyMessage: 'Missing access token'};
+    localStorage.setItem('admin_access_token', token);
+    try {
+      const session = await authApi.getMe();
+      const userData = session.data?.user;
+      if (!isAllowedAdmin(userData)) throw {friendlyMessage: 'Active verified ADMIN required'};
+      setUser(userData);
+      return userData;
+    } catch (error) {
+      localStorage.removeItem('admin_access_token');
+      setUser(null);
+      throw error;
     }
-
-    if (token) {
-      localStorage.setItem('admin_access_token', token);
-    }
-    setUser(userData);
-    return userData;
   };
 
   const register = async (payload) => {
